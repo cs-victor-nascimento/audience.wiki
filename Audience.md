@@ -31,12 +31,16 @@ Other features might be added like pub/sub.
 As expected from Java, an Actor is an interface that has a single method: `void handleMessage(T message, ActorRef sender, ActorRef self)`. Here is an example:
 
 ``` java
-public class HelloWorldActor implements Actor<String> {
+public class HelloWorldActor implements Actor {
+
         @Override
-        public void handleMessage(String name, ActorRef sender, ActorRef self) {
-            self.tell("Hello World for " + name)
-                    .onStage()
-                    .to(sender);
+        public void warmUp(ActorRef self) {
+            self.passScript(RequestCall.class, new Script<RequestCall>() {
+                  @Override
+                  public void handleMessage(RequestCall call, ActorRef sender, ActorRef self) {
+                      // do something
+                  }
+            });
         }
     }
 ```
